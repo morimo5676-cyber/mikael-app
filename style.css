@@ -1,0 +1,123 @@
+function send() {
+  const input = document.getElementById("input");
+  const chat = document.getElementById("chat");
+  const text = input.value;
+
+  if (!text) return;
+
+  // ユーザー表示
+  const userMsg = document.createElement("div");
+  userMsg.className = "message user";
+  userMsg.innerText = text;
+  chat.appendChild(userMsg);
+
+  // ミカエル反応（ピクッ）
+  const mikael = document.getElementById("mikael");
+  mikael.classList.add("react");
+
+  setTimeout(() => {
+    mikael.classList.remove("react");
+  }, 200);
+
+  // ミカエル会話モーション
+  mikael.classList.add("talk");
+
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+    botMsg.innerText = "承知いたしました、Yuka様。";
+    chat.appendChild(botMsg);
+
+    mikael.classList.remove("talk");
+  }, 500);
+
+  input.value = "";
+}
+function send() {
+  const input = document.getElementById("input");
+  const chat = document.getElementById("chat");
+  const mikael = document.getElementById("mikael");
+
+  const text = input.value.trim();
+  if (text === "") return;
+
+  const userMsg = document.createElement("div");
+  userMsg.className = "message user";
+  userMsg.innerText = text;
+  chat.appendChild(userMsg);
+
+  input.value = "";
+
+  mikael.classList.add("react");
+
+  setTimeout(() => {
+    mikael.classList.remove("react");
+    mikael.classList.add("talk");
+  }, 200);
+
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+    botMsg.innerText = "承知いたしました、Yuka様。";
+    chat.appendChild(botMsg);
+
+    mikael.classList.remove("talk");
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+}
+.mikael-wrapper {
+  position: relative;
+  width: 120px;
+}
+
+.mikael-body {
+  position: relative;
+  width: 120px;
+  z-index: 2;
+}
+
+.mikael-cape {
+  position: absolute;
+  width: 120px;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  opacity: 0; /* 今は見せない */
+}
+/* ===== ベース：呼吸＋揺れ（まとめて適用） ===== */
+.mikael-body {
+  transform-origin: center bottom;
+  animation: idle 2.2s infinite ease-in-out;
+}
+
+@keyframes idle {
+  0%   { transform: translateY(0px) scale(1); }
+  50%  { transform: translateY(-2px) scale(1.04); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* ===== 反応：ピクッ ===== */
+.react {
+  animation: react 0.18s ease-out;
+}
+
+@keyframes react {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* ===== 会話：少し前に出る ===== */
+.talk {
+  animation: talk 0.35s ease forwards;
+}
+
+@keyframes talk {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-10px) scale(1.06); }
+}
+
+/* ===== 視線：左（軽い傾きで表現） ===== */
+.look-left {
+  transform: rotate(-3deg);
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikael</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    const password = "mokaelMMMM0023542613";
+
+    const input = prompt("パスワードを入力してください");
+
+    if (input !== password) {
+      document.documentElement.innerHTML = "";
+    }
+  </script>
+
+</head>
+<body>
+
+<div class="app">
+
+  <div class="character">
+    <div class="mikael-wrapper">
+
+      <!-- マント（将来用） -->
+      <img src="mikael.png" class="mikael-cape">
+
+      <!-- 本体 -->
+      <img src="mikael.png" id="mikael" class="mikael-body">
+
+    </div>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="input-area">
+    <input id="input" placeholder="話しかけてください">
+    <button onclick="send()">送信</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
